@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find your starting point for learning about phishing and online scams."
+    />
+    <title>Introductory Quiz | EDCI 338</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #14213d;
+        --gold: #ffb81c;
+        --teal: #169d91;
+        --line: #cbd8e6;
+        --muted: #425773;
+        color: #102443;
+        background: #f4f6f8;
+        font: 100%/1.55 system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+        overflow-wrap: anywhere;
+      }
+      :focus-visible {
+        outline: 3px solid #985000;
+        outline-offset: 3px;
+      }
+      .wrap {
+        width: min(48rem, calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      .masthead {
+        background: white;
+        border-bottom: 3px solid var(--gold);
+      }
+      .masthead .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        padding-block: 0.8rem;
+        color: var(--navy);
+        font-weight: 800;
+      }
+
+      main {
+        padding-block: 1rem 1.75rem;
+      }
+      .banner {
+        padding: clamp(1rem, 4vw, 1.5rem);
+        border-radius: 0.8rem;
+        background: var(--navy);
+        color: white;
+      }
+      .banner h1 {
+        margin: 0 0 0.4rem;
+        padding-left: 0.65rem;
+        border-left: 4px solid var(--gold);
+        font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+        line-height: 1.15;
+      }
+      .banner p {
+        margin-bottom: 0;
+        color: #e6edf8;
+      }
+
+      .panel {
+        margin-top: 0.85rem;
+        padding: clamp(0.95rem, 4vw, 1.45rem);
+        border: 1px solid var(--line);
+        border-radius: 0.8rem;
+        background: white;
+      }
+      h2 {
+        margin-bottom: 0.65rem;
+        color: var(--navy);
+        font-size: clamp(1.2rem, 3.7vw, 1.55rem);
+        line-height: 1.35;
+      }
+      h3 {
+        margin-bottom: 0.4rem;
+        font-size: 1.05rem;
+      }
+      p {
+        margin-bottom: 0.75rem;
+      }
+      .quiz-info {
+        padding: 0.65rem 0.8rem;
+        border-left: 4px solid var(--teal);
+        border-radius: 0.35rem;
+        background: #edf7f6;
+        color: var(--navy);
+      }
+
+      .status {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 750;
+      }
+      progress {
+        display: block;
+        width: 100%;
+        height: 0.7rem;
+        margin: 0.35rem 0 0.9rem;
+        accent-color: #087b72;
+      }
+      fieldset {
+        display: grid;
+        gap: 0.5rem;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      legend {
+        margin-bottom: 0.5rem;
+        padding: 0;
+        color: var(--muted);
+      }
+      .choice {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        min-height: 2.75rem;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: #f8fbff;
+        cursor: pointer;
+      }
+      .choice:has(input:checked) {
+        border-color: #087b72;
+        background: #e1f3f0;
+      }
+      .choice:focus-within {
+        outline: 2px solid #087b72;
+        outline-offset: 2px;
+      }
+      .choice input {
+        flex: none;
+        margin: 0.28rem 0 0;
+        accent-color: #087b72;
+      }
+
+      .actions,
+      .module-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 0.8rem;
+      }
+      .quiz-actions {
+        justify-content: space-between;
+      }
+      .quiz-actions button:last-child {
+        margin-inline-start: auto;
+      }
+      button,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--navy);
+        border-radius: 0.5rem;
+        background: var(--navy);
+        color: white;
+        font: inherit;
+        font-weight: 750;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button:hover,
+      .button:hover {
+        background: #263e66;
+      }
+      .secondary {
+        border-color: var(--line);
+        background: white;
+        color: var(--navy);
+      }
+      .secondary:hover {
+        background: #edf4fc;
+      }
+      .notice {
+        margin: 0.6rem 0 0;
+        color: #a02222;
+        font-weight: 700;
+      }
+
+      .recommendation {
+        margin: 0.7rem 0 1rem;
+        padding: 0.8rem;
+        border-left: 4px solid var(--gold);
+        border-radius: 0.4rem;
+        background: #fff4d4;
+      }
+      .recommendation p:last-child {
+        margin-bottom: 0;
+      }
+      .score {
+        font-weight: 850;
+        font-size: 1.15rem;
+      }
+      .topic {
+        margin-bottom: 0.55rem;
+        padding: 0.7rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: #f8fbff;
+      }
+      .topic p {
+        margin-bottom: 0.3rem;
+      }
+      .topic progress {
+        margin-bottom: 0.2rem;
+      }
+      .result-section {
+        margin-top: 1rem;
+      }
+      details {
+        margin-bottom: 0.5rem;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+      }
+      summary {
+        min-height: 2rem;
+        cursor: pointer;
+        font-weight: 750;
+      }
+      details p {
+        margin: 0.4rem 0;
+      }
+      .correct {
+        color: #2e7d32;
+      }
+      .incorrect {
+        color: #c62828;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <span>University of Victoria</span>
+        <span>EDCI 338</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <header class="banner">
+        <h1>Introductory Quiz</h1>
+        <p>Discover Your Learning Starting Point</p>
+      </header>
+
+      <section class="panel" id="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title" tabindex="-1">Before you begin</h2>
+        <p>
+          Before beginning the course, complete this short quiz to assess your
+          existing knowledge of phishing and online scams.
+        </p>
+        <p>
+          Your results will help identify a recommended starting module and
+          areas where you may benefit from additional learning.
+        </p>
+        <p>
+          There is no passing or failing grade. Your results are intended to
+          guide your learning, not restrict it.
+        </p>
+        <p>
+          Answer each question based on your current knowledge. You do not need
+          to research the answers.
+        </p>
+        <p class="quiz-info">
+          <strong>10 multiple-choice questions</strong> · About 3–5 minutes · No
+          time limit · Personalized recommendations
+        </p>
+        <button id="begin" type="button" disabled>Begin Quiz</button>
+        <noscript><p>Enable JavaScript to take the quiz.</p></noscript>
+      </section>
+
+      <section class="panel" id="quiz" aria-labelledby="question" hidden>
+        <div class="status">
+          <span id="position"></span>
+          <span id="answered"></span>
+        </div>
+        <progress
+          id="progress"
+          max="10"
+          value="0"
+          aria-label="Questions answered"
+        ></progress>
+        <h2 id="question" tabindex="-1"></h2>
+        <form id="quiz-form">
+          <fieldset id="choices" aria-describedby="question">
+            <legend>Choose one answer</legend>
+          </fieldset>
+          <p class="notice" id="notice" role="status" hidden></p>
+          <div class="actions quiz-actions">
+            <button class="secondary" id="back" type="button">
+              Previous Question
+            </button>
+            <button id="next" type="submit">Next Question</button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        class="panel"
+        id="results"
+        aria-labelledby="results-title"
+        hidden
+      >
+        <h2 id="results-title" tabindex="-1">Your learning starting point</h2>
+        <p id="score" class="score"></p>
+
+        <div class="recommendation">
+          <h3 id="recommendation-title"></h3>
+          <p id="recommendation-text"></p>
+        </div>
+
+        <section class="result-section" aria-labelledby="module-links-title">
+          <h3 id="module-links-title">Choose your next module</h3>
+          <p class="note">
+            You can start with any module, regardless of your score.
+          </p>
+          <div id="module-links" class="module-links"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="topics-title">
+          <h3 id="topics-title">What to review</h3>
+          <div id="topics"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="review-title">
+          <h3 id="review-title">Review your answers</h3>
+          <div id="review"></div>
+        </section>
+
+        <div class="actions">
+          <button class="secondary" id="retake" type="button">
+            Retake Quiz
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Add the full OpenEd URL for each module when you have the page links.
+      const moduleUrls = {
+        1: '',
+        2: '',
+        3: '',
+      };
+
+      const modules = [
+        {
+          id: 1,
+          minimum: 0,
+          title: 'Understanding Online Scams',
+          description:
+            'Start with common scam types, basic terminology, and warning signs.',
+        },
+        {
+          id: 2,
+          minimum: 5,
+          title: 'Identifying and Assessing Scams',
+          description:
+            'Build on the basics by evaluating suspicious messages, checking websites, and verifying unexpected requests.',
+        },
+        {
+          id: 3,
+          minimum: 8,
+          title: 'Responding to and Preventing Online Scams',
+          description:
+            'Explore how to respond to potential threats and protect your accounts and personal information.',
+        },
+      ];
+
+      const questions = [
+        {
+          prompt: 'What is phishing?',
+          options: [
+            'A technique used to improve internet security.',
+            'A fraudulent attempt to obtain personal information by pretending to be a trustworthy source.',
+            'A method of protecting passwords online.',
+            'An unwanted software update.',
+          ],
+          correct: 1,
+          module: 1,
+          topic: 'what phishing is',
+          feedback:
+            'Phishing involves impersonating a trustworthy individual or organization to deceive someone into revealing sensitive information or taking an unsafe action.',
+        },
+        {
+          prompt:
+            'Which of the following is a common warning sign of a phishing email?',
+          options: [
+            'It comes from an organization you recognize.',
+            "It includes the organization's logo.",
+            'It pressures you to provide personal information immediately.',
+            'It contains a professional-looking layout.',
+          ],
+          correct: 2,
+          module: 2,
+          topic: 'urgency and pressure',
+          feedback:
+            'Scammers frequently use urgency and pressure to encourage people to act before carefully evaluating a communication.',
+        },
+        {
+          prompt:
+            'You receive a text message claiming your bank account has been locked. It includes a link asking you to log in. What should you do?',
+          options: [
+            'Click the link and check whether your account works.',
+            'Reply to the message asking for more information.',
+            'Ignore the message and independently contact your bank through its official website or phone number.',
+            'Forward the message to someone else to see what they think.',
+          ],
+          correct: 2,
+          module: 2,
+          topic: 'independently verifying bank messages',
+          feedback:
+            'Independently contacting your bank through an official website, application, or known phone number allows you to verify the request without interacting with a potentially fraudulent message.',
+        },
+        {
+          prompt:
+            'Which of the following is the safest way to create a password?',
+          options: [
+            'Use your birthday because it is easy to remember.',
+            'Use the same password for all your accounts.',
+            'Use a long, unique password for each account.',
+            'Use your first and last name.',
+          ],
+          correct: 2,
+          module: 3,
+          topic: 'long, unique passwords',
+          feedback:
+            'Long, unique passwords reduce the likelihood of unauthorized account access and help prevent a compromised password from affecting multiple accounts.',
+        },
+        {
+          prompt:
+            "You find a website selling a pair of shoes for 70% less than the price on other retailers' websites. What would be the best way to check whether the website is legitimate?",
+          options: [
+            'Assume it is legitimate if the website looks professional.',
+            "Check independent reviews, look for verified contact information, and compare the website's URL with the official retailer.",
+            'Assume it is safe if it accepts credit card payments.',
+            'Buy the shoes using a credit card so you can get your money back if something goes wrong.',
+          ],
+          correct: 1,
+          module: 2,
+          topic: 'checking unfamiliar retailers',
+          feedback:
+            'Professional design and accepted payment methods do not guarantee legitimacy. Evaluating website addresses, independent reviews, and verified contact information can help you make an informed decision.',
+        },
+        {
+          prompt:
+            'You receive an unexpected email saying you have won a gift card. It asks you to enter your credit card information to claim the prize. What should you do?',
+          options: [
+            'Enter your information because the prize is free.',
+            'Check the email carefully and independently verify whether the promotion is legitimate.',
+            'Forward the email to friends so they can enter too.',
+            'Reply asking when the gift card will arrive.',
+          ],
+          correct: 1,
+          module: 1,
+          topic: 'unexpected prize offers',
+          feedback:
+            'Unexpected rewards and requests for financial information are common characteristics of online scams. Verify the promotion independently and avoid providing sensitive information through an unverified request.',
+        },
+        {
+          prompt:
+            'Which of the following could indicate that a website is fraudulent?',
+          options: [
+            'The website has a suspicious or misspelled URL.',
+            'The website uses a familiar company logo.',
+            'The website has a contact page.',
+            'The website uses HTTPS.',
+          ],
+          correct: 0,
+          module: 2,
+          topic: 'suspicious website addresses',
+          feedback:
+            'Suspicious or misspelled website addresses may indicate impersonation. Familiar logos, contact pages, and HTTPS connections do not independently establish website legitimacy.',
+        },
+        {
+          prompt:
+            'Someone you know sends you a social media message urgently requesting money. What is the safest response?',
+          options: [
+            'Send the money because you recognize their account.',
+            'Ask them to provide personal information to prove their identity.',
+            'Contact them through another communication method to verify the request.',
+            'Ignore all future messages from that person.',
+          ],
+          correct: 2,
+          module: 2,
+          topic: 'verifying urgent requests from familiar accounts',
+          feedback:
+            'Familiar accounts can be compromised. Use a phone number or another contact method you already know to confirm the request before sending money.',
+        },
+        {
+          prompt:
+            'What should you do if you accidentally enter your password into a website you later discover is fraudulent?',
+          options: [
+            'Wait to see if anything happens.',
+            'Delete your browsing history.',
+            'Immediately change your password through the official website and enable additional account security.',
+            'Do nothing because you have already closed the website.',
+          ],
+          correct: 2,
+          module: 3,
+          topic: 'responding to a compromised password',
+          feedback:
+            'Change the password through the official website as soon as possible and enable multi-factor authentication where available. Change the password on any other accounts where you reused it.',
+        },
+        {
+          prompt:
+            'Which statement best describes good online safety practices?',
+          options: [
+            'You should trust messages from familiar organizations.',
+            'You should avoid clicking all links, even from people you know.',
+            'You should pause, evaluate suspicious communications, and independently verify unexpected requests.',
+            'You should only worry about scams when shopping online.',
+          ],
+          correct: 2,
+          module: 2,
+          topic: 'pausing, evaluating, and verifying',
+          feedback:
+            'Taking time to evaluate an unexpected request and checking it through an independent source helps you make a safer decision, even when the sender looks familiar.',
+        },
+      ];
+
+      const letters = 'ABCD';
+      const get = (id) => document.getElementById(id);
+      const write = (id, text) => {
+        get(id).textContent = text;
+      };
+      const form = get('quiz-form');
+      const choices = get('choices');
+      let selections = [];
+      let index = 0;
+      let submitted = false;
+
+      function showScreen(screen, heading) {
+        for (const id of ['intro', 'quiz', 'results'])
+          get(id).hidden = id !== screen;
+        get(heading).focus();
+      }
+
+      function add(parent, tag, text, className) {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        if (className) node.className = className;
+        parent.append(node);
+        return node;
+      }
+
+      function updateProgress() {
+        const count = selections.filter((value) => value !== null).length;
+        write('answered', `${count} of ${questions.length} answered`);
+        get('progress').value = count;
+      }
+
+      function notice(text = '') {
+        write('notice', text);
+        get('notice').hidden = !text;
+      }
+
+      function renderQuestion() {
+        const question = questions[index];
+        write('position', `Question ${index + 1} of ${questions.length}`);
+        write('question', question.prompt);
+
+        choices.querySelectorAll('.choice').forEach((label) => label.remove());
+        question.options.forEach((option, position) => {
+          const label = add(choices, 'label', '', 'choice');
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'answer';
+          input.value = String(position);
+          input.checked = selections[index] === position;
+          label.append(
+            input,
+            document.createTextNode(`${letters[position]}. ${option}`)
+          );
+        });
+
+        get('back').hidden = index === 0;
+        write(
+          'next',
+          index === questions.length - 1 ? 'Submit Quiz' : 'Next Question'
+        );
+        notice();
+        updateProgress();
+        showScreen('quiz', 'question');
+      }
+
+      function begin() {
+        selections = questions.map(() => null);
+        index = 0;
+        submitted = false;
+        get('progress').max = questions.length;
+        renderQuestion();
+      }
+
+      form.addEventListener('change', (event) => {
+        if (submitted || event.target.name !== 'answer') return;
+        selections[index] = Number(event.target.value);
+        notice();
+        updateProgress();
+      });
+
+      get('back').addEventListener('click', () => {
+        if (submitted || index === 0) return;
+        index -= 1;
+        renderQuestion();
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (submitted) return;
+
+        if (index < questions.length - 1) {
+          index += 1;
+          renderQuestion();
+          return;
+        }
+
+        const firstUnanswered = selections.indexOf(null);
+        if (firstUnanswered !== -1) {
+          index = firstUnanswered;
+          renderQuestion();
+          notice(
+            'Answer each question before submitting. This question still needs an answer.'
+          );
+          return;
+        }
+
+        submitted = true;
+        showResults();
+      });
+
+      function showResults() {
+        const records = questions.map((question, position) => ({
+          question,
+          selected: selections[position],
+          correct: selections[position] === question.correct,
+        }));
+
+        const score = records.filter((record) => record.correct).length;
+        const recommended = modules[score >= 8 ? 2 : score >= 5 ? 1 : 0];
+        write(
+          'score',
+          `${score} of ${questions.length} correct · ${Math.round(
+            (score / questions.length) * 100
+          )}%`
+        );
+        write(
+          'recommendation-title',
+          `Start with Module ${recommended.id}: ${recommended.title}`
+        );
+        write('recommendation-text', recommended.description);
+
+        const links = get('module-links');
+        links.replaceChildren();
+        get('module-links-title').hidden = !modules.some(
+          (module) => moduleUrls[module.id]
+        );
+        modules.forEach((module) => {
+          const url = moduleUrls[module.id];
+          if (!url) return;
+
+          const link = add(
+            links,
+            'a',
+            `Open Module ${module.id} (new tab)`,
+            module.id === recommended.id ? 'button' : 'button secondary'
+          );
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+        });
+
+        const topics = get('topics');
+        topics.replaceChildren();
+        const listFormat = new Intl.ListFormat('en-CA', {
+          type: 'conjunction',
+        });
+        modules.forEach((module) => {
+          const items = records.filter(
+            (record) => record.question.module === module.id
+          );
+          const correct = items.filter((record) => record.correct).length;
+          const missed = items
+            .filter((record) => !record.correct)
+            .map((record) => record.question.topic);
+
+          const card = add(topics, 'article', '', 'topic');
+          add(card, 'h3', `Module ${module.id} · ${module.title}`);
+          add(card, 'p', `${correct} of ${items.length} correct`);
+          const progress = document.createElement('progress');
+          progress.max = items.length;
+          progress.value = correct;
+          progress.setAttribute(
+            'aria-label',
+            `Module ${module.id} questions answered correctly`
+          );
+          card.append(progress);
+
+          add(
+            card,
+            'p',
+            missed.length
+              ? `Suggested review: ${listFormat.format(missed)}.`
+              : 'You answered all the questions for this topic correctly.'
+          );
+        });
+
+        const review = get('review');
+        review.replaceChildren();
+        records.forEach(({ question, selected, correct }, position) => {
+          const detail = add(review, 'details', '');
+          add(
+            detail,
+            'summary',
+            `Question ${position + 1} · ${correct ? 'Correct' : 'Incorrect'}`,
+            correct ? 'correct' : 'incorrect'
+          );
+          add(detail, 'p', question.prompt);
+          add(
+            detail,
+            'p',
+            `Your answer: ${letters[selected]}. ${question.options[selected]}`
+          );
+          add(
+            detail,
+            'p',
+            `Correct answer: ${letters[question.correct]}. ${
+              question.options[question.correct]
+            }`
+          );
+          add(detail, 'p', question.feedback);
+        });
+
+        showScreen('results', 'results-title');
+      }
+
+      get('begin').addEventListener('click', begin);
+      get('retake').addEventListener('click', begin);
+      get('begin').disabled = false;
+    </script>
+  </body>
+</html>
